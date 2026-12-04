@@ -6,6 +6,7 @@ if not MaxDps then return end
 local Protection = {}
 
 function Warrior:Protection()
+    if not MaxDps.IsSpellOnCooldown(6552, true) then MaxDps:GlowInteruptMidnight(6552) end --  Pummel
     if MaxDps:SmartAoe() <= 1 then
         if (not MaxDps.IsTrackedAuraActive(6673)) and not MaxDps.IsSpellOnCooldown(6673, true) then return 6673 end --  Battle Shout
         if (GetShapeshiftFormID() ~= 18) and not MaxDps.IsSpellOnCooldown(71, true) then return 71 end --  Defensive Stance
